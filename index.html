@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Encomienda, catálogo</title>
+<meta name="claude:search" content="Catálogo de ropa para bebés y niños que se abre desde un enlace de WhatsApp. Se filtra por talla, para quién y tipo de prenda, cada prenda se ve como una etiqueta colgante con su foto y precio, y el pedido se envía por WhatsApp. Parecido a una tienda en línea o a un catálogo de WhatsApp Business.">
+<meta name="description" content="Ropa de Estados Unidos y nacional para bebés, niños y adultos, en Ciénaga. Mira las tallas y los precios y pide por WhatsApp.">
+<!-- Vista previa cuando se comparte el enlace por WhatsApp (estos datos no se pueden leer del inventario: van aqui escritos) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Encomienda">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://laencomienda.github.io/catalogo/">
+<meta property="og:title" content="La Encomienda">
+<meta property="og:description" content="Ropa de Estados Unidos y nacional para bebés, niños y adultos, en Ciénaga. Mira las tallas y los precios y pide por WhatsApp.">
+<meta property="og:image" content="https://laencomienda.github.io/catalogo/portada.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="La estampilla de La Encomienda con ropa de bebé y niño">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d5747">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /*
+   * LA ENCOMIENDA: cada prenda llega como una encomienda y se muestra como su etiqueta colgante.
+   * Colores de la marca (verde manglar, amarillo sol, coral y azul de la cienaga), franja de correo aereo,
+   * Bree Serif para nombres, tallas y precios, Figtree para lo demas. Las fotos de la ropa son las protagonistas.
+   * Una columna en el celular: talla primero, lo que llego esta semana, y la rejilla de prendas.
+   */
+  :root {
+    color-scheme: light;
+    --verde: #1d5747; --verde-osc: #143e34; --verde-claro: #dcede7;
+    --hilo: #f5b935; --hilo-claro: #fcefcb; --hilo-osc: #7a5300;
+    --coral: #e9654a; --cienaga: #1b7286; --kraft: #c8965e;
+    --fondo: #eef5f2; --papel: #ffffff; --tinta: #13302c; --suave: #566b66; --linea: #d6e3df;
+    --wa: #0e7a5f; --wa-osc: #0a5f4a; --rojo: #b8392a; --rojo-claro: #fbe4df;
+    --correo: repeating-linear-gradient(135deg, #e9654a 0 10px, #ffffff 10px 15px, #1b7286 15px 25px, #ffffff 25px 30px);
+    --titulo: "Bree Serif", Georgia, serif;
+    --cuerpo: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --sombra: 0 1px 2px rgba(19, 48, 44, .06), 0 6px 18px rgba(19, 48, 44, .08);
+  }
+  * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+  html { font-synthesis: style; }
+  html, body { margin: 0; padding: 0; background: var(--fondo); color: var(--tinta); font-family: var(--cuerpo); font-size: 16px; line-height: 1.4; overflow-x: clip; }
+  button, input, select { font-family: inherit; font-size: 16px; color: inherit; touch-action: manipulation; }
+  button { cursor: pointer; transition: transform .12s ease, background-color .15s ease; }
+  button:active { transform: scale(.97); }
+  a { color: var(--verde); }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--hilo); outline-offset: 2px; }
+  .oculto { display: none !important; }
+  svg.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<style>
+  /* ---------- Cabecera de mezclilla con costura ---------- */
+  header { background: var(--verde); color: #fff; position: relative; overflow: hidden; }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--correo); }
+  .cab { position: relative; max-width: 1120px; margin: 0 auto; padding: 18px 16px 28px; display: flex; align-items: center; gap: 14px; }
+  .estampilla { flex: none; width: 54px; transform: rotate(-4deg); filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .22)); }
+  .estampilla svg { display: block; width: 100%; height: auto; }
+  .cab .nombre { flex: 1; }
+  .cab h1 { font-family: var(--titulo); font-weight: 400; font-size: 28px; line-height: 1.08; margin: 0; text-wrap: balance; }
+  .cab p { margin: 5px 0 0; color: #cfe5de; font-size: 15px; max-width: 46ch; }
+  .escribenos { flex: none; display: flex; align-items: center; gap: 7px; background: rgba(255, 255, 255, .14); color: #fff; border-radius: 24px;
+    padding: 10px 14px; font-weight: 700; font-size: 14px; text-decoration: none; min-height: 44px; }
+  .escribenos svg.ico { width: 19px; height: 19px; }
+  @media (min-width: 720px) { .cab h1 { font-size: 38px; } .cab { padding: 26px 20px 36px; gap: 18px; } .estampilla { width: 72px; } }
+</style>
+<header>
+  <div class="cab">
+    <span class="estampilla" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" aria-hidden="true"><rect x="4" y="4" width="192" height="232" fill="#FFFFFF"></rect><rect x="4" y="4" width="192" height="232" fill="none" stroke="#1D5747" stroke-width="11" stroke-dasharray="0 16" stroke-linecap="round"></rect><rect x="18" y="18" width="164" height="78" fill="#F39A6E"></rect><rect x="18" y="96" width="164" height="50" fill="#F6B25A"></rect><circle cx="112" cy="146" r="30" fill="#FFD25E"></circle><rect x="18" y="146" width="164" height="40" fill="#1B7286"></rect><path d="M60 158 h26 M110 156 h30 M74 168 h40 M128 172 h22 M36 176 h20" stroke="#8FD0D8" stroke-width="2.4" stroke-linecap="round"></path><path d="M18 146 C 18 128, 30 118, 44 122 C 50 110, 66 112, 70 124 C 80 124, 84 136, 78 146 Z" fill="#1D5747"></path><path d="M28 146 l-6 22 M40 146 l-2 24 M52 146 l4 22 M64 146 l8 18" stroke="#1D5747" stroke-width="2.6" stroke-linecap="round"></path><path d="M182 146 C 182 132, 174 124, 164 128 C 158 120, 146 122, 144 132 C 136 134, 136 142, 140 146 Z" fill="#1D5747"></path><path d="M150 146 l-4 18 M162 146 l0 20 M174 146 l4 18" stroke="#1D5747" stroke-width="2.6" stroke-linecap="round"></path><g transform="translate(4 17) scale(0.5)"><defs><linearGradient id="gCuerpocab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7F0"></stop><stop offset="0.45" stop-color="#FFFFFF"></stop><stop offset="0.8" stop-color="#DCE3EA"></stop><stop offset="1" stop-color="#C5CFD9"></stop></linearGradient><linearGradient id="gCuellocab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7F0"></stop><stop offset="0.55" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#D2DBE3"></stop></linearGradient><linearGradient id="gMantocab" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4EA"></stop><stop offset="1" stop-color="#F7F6F5"></stop></linearGradient></defs><g transform="translate(16 -4) rotate(-10 228 130)"><path d="M203.6 88.2 Q177.6 68.1 153.6 60.6 Q145.1 60.0 144.0 62.0 Q142.9 64.0 149.3 68.5 Q170.5 81.2 198.4 97.8 Z" fill="#D6DEE6" stroke="#C2CDD7" stroke-width="0.6"></path><path d="M209.0 85.4 Q182.6 61.3 157.4 50.7 Q148.2 49.1 147.0 51.0 Q145.8 52.9 152.4 58.2 Q174.3 73.8 203.0 94.6 Z" fill="#D6DEE6" stroke="#C2CDD7" stroke-width="0.6"></path><path d="M214.4 82.7 Q188.5 54.7 162.9 40.9 Q153.4 38.2 152.0 40.0 Q150.6 41.8 157.3 47.9 Q179.2 66.4 207.6 91.3 Z" fill="#D6DEE6" stroke="#C2CDD7" stroke-width="0.6"></path><path d="M219.8 80.0 Q195.4 48.7 170.1 32.0 Q160.5 28.4 159.0 30.0 Q157.5 31.6 163.9 38.5 Q185.0 59.6 212.2 88.0 Z" fill="#D6DEE6" stroke="#C2CDD7" stroke-width="0.6"></path><path d="M225.1 77.3 Q203.0 43.8 179.0 25.0 Q169.7 20.5 168.0 22.0 Q166.3 23.5 172.3 31.0 Q191.9 53.9 216.9 84.7 Z" fill="#D6DEE6" stroke="#C2CDD7" stroke-width="0.6"></path><path d="M229.4 74.7 Q211.1 40.2 189.4 19.8 Q180.8 14.7 179.0 16.0 Q177.2 17.3 182.2 25.1 Q199.1 49.2 220.6 81.3 Z" fill="#D6DEE6" stroke="#C2CDD7" stroke-width="0.6"></path><path d="M233.7 72.2 Q220.0 38.3 201.6 17.4 Q193.9 11.8 192.0 13.0 Q190.1 14.2 193.9 22.0 Q207.2 46.0 224.3 77.8 Z" fill="#D6DEE6" stroke="#C2CDD7" stroke-width="0.6"></path><path d="M237.0 69.8 Q228.7 38.6 214.5 18.6 Q208.1 13.1 206.0 14.0 Q203.9 14.9 206.2 22.3 Q215.1 44.8 227.0 74.2 Z" fill="#D6DEE6" stroke="#C2CDD7" stroke-width="0.6"></path></g><path d="M154 156 C 120 160, 84 164, 50 167" fill="none" stroke="#2A2E30" stroke-width="3" stroke-linecap="round"></path><path d="M158 159 C 124 165, 90 171, 56 176" fill="none" stroke="#3A4043" stroke-width="3" stroke-linecap="round"></path><path d="M50 167 l-13 -2 M50 167 l-12 2.5 M56 176 l-13 -1.5 M56 176 l-12 3" stroke="#2A2E30" stroke-width="1.6" stroke-linecap="round"></path><path d="M134 146 C 120 144, 110 146, 104 151 C 112 156, 122 158, 136 157 Z" fill="#E9EEF2"></path><path d="M108 151 l24 -2 M110 154 l24 1" stroke="#CDD7DF" stroke-width="0.8"></path><path d="M128 150 C 152 140, 192 131, 232 129 C 250 129, 262 138, 258 150 C 252 160, 232 164, 206 163 C 178 162, 150 158, 128 154 Z" fill="url(#gCuerpocab)"></path><path d="M150 158 C 176 162, 214 164, 244 158" fill="none" stroke="#F4CDB9" stroke-width="2.4" stroke-linecap="round" opacity="0.8"></path><path d="M236 132 C 244 120, 250 110, 262 104 C 270 100, 282 101, 288 107 L 288 113 C 284 122, 278 132, 268 140 C 262 145, 256 147, 250 147 Z" fill="url(#gCuellocab)"></path><path d="M286 116 C 282 126, 276 134, 268 140" fill="none" stroke="#C9D3DB" stroke-width="1.2"></path><path d="M244 126 C 250 116, 256 108, 264 104" fill="none" stroke="#FFE6D3" stroke-width="2" stroke-linecap="round"></path><path d="M258 118 C 262 126, 262 134, 258 142 M266 114 C 270 122, 270 130, 266 138" fill="none" stroke="#E4EAEF" stroke-width="1"></path><path d="M280 104 L 289 105.5 L 289.5 111 L 281 109.5 Z" fill="#A9C76A"></path><path d="M287 105.5 L 348 116.5 L 288.5 111.2 Z" fill="#F4B521"></path><path d="M288.5 111.2 L 345 117.4 L 289 114.6 Z" fill="#DC9A12"></path><path d="M290 108 L 346 116.8" stroke="#FFD97A" stroke-width="0.8" opacity="0.9"></path><circle cx="280" cy="106.5" r="2.9" fill="#F2CD3C"></circle><circle cx="280.4" cy="106.5" r="1.45" fill="#141414"></circle><circle cx="279.6" cy="105.7" r="0.55" fill="#FFFFFF"></circle><g transform="rotate(-10 228 130)"><path d="M203.6 88.2 Q177.9 67.6 153.8 60.2 Q145.1 59.9 144.0 62.0 Q142.9 64.1 149.3 68.6 Q170.5 81.2 198.4 97.8 Z" fill="#FBF8F5" stroke="#B8C5CF" stroke-width="0.6"></path><path d="M201.0 93.0 Q174.2 74.4 150.3 64.0 Q142.9 64.1 149.3 68.6 Q170.5 81.2 198.4 97.8 Z" fill="#D5DEE6" opacity="0.32"></path><path d="M209.0 85.4 Q182.9 60.8 157.6 50.3 Q148.3 49.0 147.0 51.0 Q145.7 53.0 152.4 58.3 Q174.4 73.7 203.0 94.6 Z" fill="#FBF8F5" stroke="#B8C5CF" stroke-width="0.6"></path><path d="M206.0 90.0 Q178.6 67.3 153.7 53.7 Q145.7 53.0 152.4 58.3 Q174.4 73.7 203.0 94.6 Z" fill="#D5DEE6" opacity="0.32"></path><path d="M214.4 82.7 Q188.9 54.2 163.1 40.6 Q153.5 38.1 152.0 40.0 Q150.5 41.9 157.2 48.0 Q179.3 66.3 207.6 91.3 Z" fill="#FBF8F5" stroke="#B8C5CF" stroke-width="0.6"></path><path d="M211.0 87.0 Q184.1 60.3 158.8 43.5 Q150.5 41.9 157.2 48.0 Q179.3 66.3 207.6 91.3 Z" fill="#D5DEE6" opacity="0.32"></path><path d="M219.8 80.0 Q195.8 48.2 170.4 31.7 Q160.6 28.3 159.0 30.0 Q157.4 31.7 163.8 38.6 Q185.1 59.5 212.2 88.0 Z" fill="#FBF8F5" stroke="#B8C5CF" stroke-width="0.6"></path><path d="M216.0 84.0 Q190.5 53.9 165.8 34.3 Q157.4 31.7 163.8 38.6 Q185.1 59.5 212.2 88.0 Z" fill="#D5DEE6" opacity="0.32"></path><path d="M225.1 77.3 Q203.5 43.4 179.3 24.7 Q169.8 20.4 168.0 22.0 Q166.2 23.6 172.2 31.0 Q192.0 53.8 216.9 84.7 Z" fill="#FBF8F5" stroke="#B8C5CF" stroke-width="0.6"></path><path d="M221.0 81.0 Q197.7 48.6 174.5 26.9 Q166.2 23.6 172.2 31.0 Q192.0 53.8 216.9 84.7 Z" fill="#D5DEE6" opacity="0.32"></path><path d="M229.4 74.7 Q211.6 39.9 189.8 19.5 Q180.9 14.6 179.0 16.0 Q177.1 17.4 182.1 25.2 Q199.2 49.1 220.6 81.3 Z" fill="#FFFFFF" stroke="#B8C5CF" stroke-width="0.6"></path><path d="M225.0 78.0 Q205.4 44.5 184.8 21.3 Q177.1 17.4 182.1 25.2 Q199.2 49.1 220.6 81.3 Z" fill="#D5DEE6" opacity="0.32"></path><path d="M233.7 72.2 Q220.6 38.0 202.0 17.1 Q194.0 11.8 192.0 13.0 Q190.0 14.2 193.8 22.0 Q207.3 45.9 224.3 77.8 Z" fill="#FFFFFF" stroke="#B8C5CF" stroke-width="0.6"></path><path d="M229.0 75.0 Q213.9 42.0 196.9 18.5 Q190.0 14.2 193.8 22.0 Q207.3 45.9 224.3 77.8 Z" fill="#D5DEE6" opacity="0.32"></path><path d="M237.0 69.8 Q229.3 38.4 214.8 18.4 Q208.2 13.0 206.0 14.0 Q203.8 15.0 206.1 22.3 Q215.1 44.7 227.0 74.2 Z" fill="#FFFFFF" stroke="#B8C5CF" stroke-width="0.6"></path><path d="M232.0 72.0 Q222.2 41.6 209.7 19.3 Q203.8 15.0 206.1 22.3 Q215.1 44.7 227.0 74.2 Z" fill="#D5DEE6" opacity="0.32"></path><path d="M188.4 127.7 Q175.7 120.9 164.9 121.1 Q160.8 124.3 160.0 128.0 Q159.2 131.7 161.7 135.7 Q171.6 139.5 185.6 140.3 Z" fill="#ECEFF3" stroke="#CAD4DC" stroke-width="0.6"></path><path d="M187.0 134.0 Q173.7 130.2 162.8 128.3 Q159.2 131.7 161.7 135.7 Q171.6 139.5 185.6 140.3 Z" fill="#D5DDE5" opacity="0.32"></path><path d="M193.7 121.7 Q174.8 112.1 158.9 110.6 Q153.0 113.4 152.0 117.0 Q151.0 120.6 155.0 125.0 Q169.8 130.5 190.3 134.3 Z" fill="#EFF1F4" stroke="#CAD4DC" stroke-width="0.6"></path><path d="M192.0 128.0 Q172.3 121.3 156.1 117.7 Q151.0 120.6 155.0 125.0 Q169.8 130.5 190.3 134.3 Z" fill="#D5DDE5" opacity="0.32"></path><path d="M197.8 113.8 Q175.1 102.4 156.0 99.9 Q149.1 102.4 148.0 106.0 Q146.9 109.6 151.8 114.3 Q169.8 120.7 194.2 126.2 Z" fill="#F2F3F5" stroke="#CAD4DC" stroke-width="0.6"></path><path d="M196.0 120.0 Q172.4 111.6 153.0 106.9 Q146.9 109.6 151.8 114.3 Q169.8 120.7 194.2 126.2 Z" fill="#D5DDE5" opacity="0.32"></path><path d="M201.1 105.8 Q176.1 92.4 155.0 88.4 Q147.2 90.4 146.0 94.0 Q144.8 97.6 150.2 102.6 Q170.0 110.4 196.9 118.2 Z" fill="#F5F5F5" stroke="#CAD4DC" stroke-width="0.6"></path><path d="M199.0 112.0 Q173.0 101.4 151.5 95.2 Q144.8 97.6 150.2 102.6 Q170.0 110.4 196.9 118.2 Z" fill="#D5DDE5" opacity="0.32"></path><path d="M204.4 98.0 Q178.1 82.5 155.7 76.9 Q147.4 78.5 146.0 82.0 Q144.6 85.5 150.3 90.9 Q171.2 100.2 199.6 110.0 Z" fill="#F8F7F6" stroke="#CAD4DC" stroke-width="0.6"></path><path d="M202.0 104.0 Q174.7 91.3 151.8 83.6 Q144.6 85.5 150.3 90.9 Q171.2 100.2 199.6 110.0 Z" fill="#D5DDE5" opacity="0.32"></path><path d="M207.7 90.1 Q181.2 72.6 158.3 65.6 Q149.6 66.6 148.0 70.0 Q146.4 73.4 152.1 79.2 Q173.3 89.9 202.3 101.9 Z" fill="#FBF9F7" stroke="#CAD4DC" stroke-width="0.6"></path><path d="M205.0 96.0 Q177.3 81.3 154.0 72.0 Q146.4 73.4 152.1 79.2 Q173.3 89.9 202.3 101.9 Z" fill="#D5DDE5" opacity="0.32"></path><path d="M230 132 C 238 112, 242 92, 238 74 Q224.0 76.0 214.0 86.0 Q205.8 87.8 204.0 96.0 Q196.7 99.1 197.0 107.0 Q190.8 111.0 193.0 118.0 Q188.0 122.6 192.0 128.0 Q190.0 134.0 196.0 136.0 C 206 138, 218 136, 230 132 Z" fill="url(#gMantocab)" stroke="#D3DCE3" stroke-width="0.7"></path><path d="M232 118 q-4 3.5 -8 0 q-4 3.5 -8 0 q-4 3.5 -8 0" fill="none" stroke="#E2E8ED" stroke-width="0.9"></path><path d="M234 102 q-4 3.5 -8 0 q-4 3.5 -8 0 q-4 3.5 -8 0" fill="none" stroke="#E2E8ED" stroke-width="0.9"></path><path d="M232 88 q-4 3.5 -8 0 q-4 3.5 -8 0" fill="none" stroke="#E2E8ED" stroke-width="0.9"></path><path d="M230 132 C 238 112, 242 92, 238 74 C 232 52, 220 30, 206 14" fill="none" stroke="#FFE6D3" stroke-width="2.2" stroke-linecap="round"></path><path d="M231 134 C 239 114, 243 94, 240 76" fill="none" stroke="#C3CED7" stroke-width="0.8"></path></g><path d="M317 113.5 C 315 124, 318 136, 321 146" fill="none" stroke="#7A5530" stroke-width="1.5"></path><ellipse cx="317" cy="113.8" rx="2.4" ry="3.1" fill="none" stroke="#7A5530" stroke-width="1.3"></ellipse><path d="M302 154 L 308 147 L 346 147 L 340 154 Z" fill="#E2B985"></path><path d="M340 154 L 346 147 L 346 175 L 340 182 Z" fill="#A9773F"></path><rect x="302" y="154" width="38" height="28" fill="#C8965E"></rect><path d="M302 154 h38" stroke="#E9C89A" stroke-width="1"></path><path d="M321 154 V182 M302 168 H340 M321 154 L 327 147 M311 150.5 H343" stroke="#EAD3A8" stroke-width="2.1"></path><path d="M343 150.5 V178.5" stroke="#D9BD8A" stroke-width="1.8"></path><rect x="305" y="172" width="12" height="7.5" fill="#FFFFFF"></rect><path d="M305 172 h12 v7.5 h-12 Z" fill="none" stroke="#1B7286" stroke-width="0.8" stroke-dasharray="2 1.5"></path></g><g fill="#1D5747"><path transform="translate(24.87 216.00)" d="M5.76 0.15C8.51 0.15 10.21 -1.71 10.46 -3.74L8.20 -3.74C7.98 -2.55 7.04 -1.84 5.79 -1.84C4.11 -1.84 2.96 -3.08 2.96 -5.45C2.96 -7.76 4.09 -9.07 5.80 -9.07C7.05 -9.07 7.98 -8.37 8.19 -7.19L10.45 -7.19C10.13 -9.64 8.24 -11.06 5.76 -11.06C2.88 -11.06 0.69 -9.02 0.69 -5.45C0.69 -1.91 2.85 0.15 5.76 0.15Z"/><path transform="translate(35.96 216.00)" d="M0.94 -0.00L3.14 -0.00L3.14 -8.19L0.94 -8.19L0.94 -0.00ZM2.04 -9.26C2.70 -9.26 3.24 -9.76 3.24 -10.39C3.24 -11.01 2.70 -11.51 2.04 -11.51C1.37 -11.51 0.83 -11.01 0.83 -10.39C0.83 -9.76 1.37 -9.26 2.04 -9.26Z"/><path transform="translate(40.03 216.00)" d="M4.64 0.16C6.54 0.16 7.84 -0.72 8.25 -2.09L6.26 -2.46C6.02 -1.83 5.44 -1.50 4.67 -1.50C3.57 -1.50 2.82 -2.18 2.77 -3.52L8.37 -3.52L8.37 -4.14C8.37 -6.94 6.67 -8.29 4.53 -8.29C2.13 -8.29 0.59 -6.58 0.59 -4.05C0.59 -1.46 2.13 0.16 4.64 0.16ZM2.78 -4.90C2.87 -5.91 3.50 -6.64 4.55 -6.64C5.57 -6.64 6.15 -5.97 6.26 -4.90L2.78 -4.90ZM3.70 -9.23L5.24 -9.23L6.75 -11.51L4.71 -11.51L3.70 -9.23Z"/><path transform="translate(48.96 216.00)" d="M3.14 -4.74C3.14 -5.82 3.79 -6.45 4.72 -6.45C5.65 -6.45 6.20 -5.85 6.20 -4.83L6.20 -0.00L8.40 -0.00L8.40 -5.21C8.40 -7.13 7.29 -8.29 5.59 -8.29C4.33 -8.29 3.50 -7.64 3.04 -6.50L3.01 -8.19L0.94 -8.19L0.94 -0.00L3.14 -0.00L3.14 -4.74Z"/><path transform="translate(58.30 216.00)" d="M3.22 0.16C4.43 0.16 5.22 -0.37 5.62 -1.13L5.69 -1.13L5.69 -0.00L7.77 -0.00L7.77 -5.51C7.77 -7.50 6.06 -8.29 4.30 -8.29C2.47 -8.29 1.15 -7.48 0.73 -6.06L2.75 -5.72C2.92 -6.25 3.44 -6.67 4.29 -6.67C5.11 -6.67 5.57 -6.27 5.57 -5.57L5.57 -5.54C5.57 -5.00 4.99 -4.94 3.59 -4.80C1.98 -4.65 0.50 -4.12 0.50 -2.29C0.50 -0.67 1.66 0.16 3.22 0.16ZM3.85 -1.39C3.12 -1.39 2.61 -1.71 2.61 -2.35C2.61 -3.01 3.15 -3.33 3.96 -3.44C4.45 -3.51 5.32 -3.63 5.59 -3.82L5.59 -2.93C5.59 -2.06 4.87 -1.39 3.85 -1.39Z"/><path transform="translate(67.01 216.00)" d="M4.58 3.24C6.89 3.24 8.54 2.15 8.54 -0.07L8.54 -8.19L6.38 -8.19L6.38 -6.81L6.28 -6.81C5.98 -7.46 5.31 -8.29 3.93 -8.29C2.12 -8.29 0.59 -6.88 0.59 -4.11C0.59 -1.40 2.08 -0.12 3.93 -0.12C5.25 -0.12 5.90 -0.79 6.20 -1.45L6.37 -1.45L6.37 0.06C6.37 1.13 5.68 1.64 4.56 1.64C3.49 1.64 2.99 1.16 2.78 0.70L0.89 1.23C1.25 2.40 2.53 3.24 4.58 3.24ZM4.61 -1.79C3.47 -1.79 2.85 -2.70 2.85 -4.12C2.85 -5.53 3.46 -6.53 4.61 -6.53C5.74 -6.53 6.37 -5.57 6.37 -4.12C6.37 -2.66 5.74 -1.79 4.61 -1.79Z"/><path transform="translate(76.49 216.00)" d="M3.22 0.16C4.43 0.16 5.22 -0.37 5.62 -1.13L5.69 -1.13L5.69 -0.00L7.77 -0.00L7.77 -5.51C7.77 -7.50 6.06 -8.29 4.30 -8.29C2.47 -8.29 1.15 -7.48 0.73 -6.06L2.75 -5.72C2.92 -6.25 3.44 -6.67 4.29 -6.67C5.11 -6.67 5.57 -6.27 5.57 -5.57L5.57 -5.54C5.57 -5.00 4.99 -4.94 3.59 -4.80C1.98 -4.65 0.50 -4.12 0.50 -2.29C0.50 -0.67 1.66 0.16 3.22 0.16ZM3.85 -1.39C3.12 -1.39 2.61 -1.71 2.61 -2.35C2.61 -3.01 3.15 -3.33 3.96 -3.44C4.45 -3.51 5.32 -3.63 5.59 -3.82L5.59 -2.93C5.59 -2.06 4.87 -1.39 3.85 -1.39Z"/><path transform="translate(85.20 216.00)" d="M0.87 2.89L2.36 2.89L3.71 -1.65L1.52 -1.65L0.87 2.89Z"/><path transform="translate(93.76 216.00)" d="M0.99 -0.00L3.21 -0.00L3.21 -5.15C3.21 -5.97 3.15 -7.57 3.13 -8.90C3.52 -7.43 3.96 -5.90 4.21 -5.15L6.05 -0.00L7.93 -0.00L9.74 -5.15C10.00 -5.92 10.46 -7.51 10.83 -8.99C10.80 -7.61 10.74 -5.97 10.74 -5.15L10.74 -0.00L12.99 -0.00L12.99 -10.91L9.55 -10.91L7.81 -5.90C7.59 -5.21 7.25 -3.75 7.00 -2.57C6.75 -3.76 6.41 -5.21 6.19 -5.90L4.42 -10.91L0.99 -10.91L0.99 -0.00Z"/><path transform="translate(107.73 216.00)" d="M3.22 0.16C4.43 0.16 5.22 -0.37 5.62 -1.13L5.69 -1.13L5.69 -0.00L7.77 -0.00L7.77 -5.51C7.77 -7.50 6.06 -8.29 4.30 -8.29C2.47 -8.29 1.15 -7.48 0.73 -6.06L2.75 -5.72C2.92 -6.25 3.44 -6.67 4.29 -6.67C5.11 -6.67 5.57 -6.27 5.57 -5.57L5.57 -5.54C5.57 -5.00 4.99 -4.94 3.59 -4.80C1.98 -4.65 0.50 -4.12 0.50 -2.29C0.50 -0.67 1.66 0.16 3.22 0.16ZM3.85 -1.39C3.12 -1.39 2.61 -1.71 2.61 -2.35C2.61 -3.01 3.15 -3.33 3.96 -3.44C4.45 -3.51 5.32 -3.63 5.59 -3.82L5.59 -2.93C5.59 -2.06 4.87 -1.39 3.85 -1.39Z"/><path transform="translate(116.44 216.00)" d="M4.58 3.24C6.89 3.24 8.54 2.15 8.54 -0.07L8.54 -8.19L6.38 -8.19L6.38 -6.81L6.28 -6.81C5.98 -7.46 5.31 -8.29 3.93 -8.29C2.12 -8.29 0.59 -6.88 0.59 -4.11C0.59 -1.40 2.08 -0.12 3.93 -0.12C5.25 -0.12 5.90 -0.79 6.20 -1.45L6.37 -1.45L6.37 0.06C6.37 1.13 5.68 1.64 4.56 1.64C3.49 1.64 2.99 1.16 2.78 0.70L0.89 1.23C1.25 2.40 2.53 3.24 4.58 3.24ZM4.61 -1.79C3.47 -1.79 2.85 -2.70 2.85 -4.12C2.85 -5.53 3.46 -6.53 4.61 -6.53C5.74 -6.53 6.37 -5.57 6.37 -4.12C6.37 -2.66 5.74 -1.79 4.61 -1.79Z"/><path transform="translate(125.92 216.00)" d="M3.93 0.14C5.27 0.14 5.95 -0.65 6.25 -1.31L6.36 -1.31L6.36 -0.00L8.52 -0.00L8.52 -10.91L6.32 -10.91L6.32 -6.81L6.25 -6.81C5.96 -7.46 5.31 -8.29 3.92 -8.29C2.10 -8.29 0.59 -6.88 0.59 -4.08C0.59 -1.35 2.04 0.14 3.93 0.14ZM4.61 -1.63C3.46 -1.63 2.85 -2.64 2.85 -4.09C2.85 -5.52 3.45 -6.53 4.61 -6.53C5.74 -6.53 6.37 -5.57 6.37 -4.09C6.37 -2.61 5.73 -1.63 4.61 -1.63Z"/><path transform="translate(135.38 216.00)" d="M3.22 0.16C4.43 0.16 5.22 -0.37 5.62 -1.13L5.69 -1.13L5.69 -0.00L7.77 -0.00L7.77 -5.51C7.77 -7.50 6.06 -8.29 4.30 -8.29C2.47 -8.29 1.15 -7.48 0.73 -6.06L2.75 -5.72C2.92 -6.25 3.44 -6.67 4.29 -6.67C5.11 -6.67 5.57 -6.27 5.57 -5.57L5.57 -5.54C5.57 -5.00 4.99 -4.94 3.59 -4.80C1.98 -4.65 0.50 -4.12 0.50 -2.29C0.50 -0.67 1.66 0.16 3.22 0.16ZM3.85 -1.39C3.12 -1.39 2.61 -1.71 2.61 -2.35C2.61 -3.01 3.15 -3.33 3.96 -3.44C4.45 -3.51 5.32 -3.63 5.59 -3.82L5.59 -2.93C5.59 -2.06 4.87 -1.39 3.85 -1.39Z"/><path transform="translate(144.08 216.00)" d="M3.14 -10.91L0.94 -10.91L0.94 -0.00L3.14 -0.00L3.14 -10.91Z"/><path transform="translate(148.15 216.00)" d="M4.64 0.16C6.54 0.16 7.84 -0.72 8.25 -2.09L6.26 -2.46C6.02 -1.83 5.44 -1.50 4.67 -1.50C3.57 -1.50 2.82 -2.18 2.77 -3.52L8.37 -3.52L8.37 -4.14C8.37 -6.94 6.67 -8.29 4.53 -8.29C2.13 -8.29 0.59 -6.58 0.59 -4.05C0.59 -1.46 2.13 0.16 4.64 0.16ZM2.78 -4.90C2.87 -5.91 3.50 -6.64 4.55 -6.64C5.57 -6.64 6.15 -5.97 6.26 -4.90L2.78 -4.90Z"/><path transform="translate(157.08 216.00)" d="M3.14 -4.74C3.14 -5.82 3.79 -6.45 4.72 -6.45C5.65 -6.45 6.20 -5.85 6.20 -4.83L6.20 -0.00L8.40 -0.00L8.40 -5.21C8.40 -7.13 7.29 -8.29 5.59 -8.29C4.33 -8.29 3.50 -7.64 3.04 -6.50L3.01 -8.19L0.94 -8.19L0.94 -0.00L3.14 -0.00L3.14 -4.74Z"/><path transform="translate(166.42 216.00)" d="M3.22 0.16C4.43 0.16 5.22 -0.37 5.62 -1.13L5.69 -1.13L5.69 -0.00L7.77 -0.00L7.77 -5.51C7.77 -7.50 6.06 -8.29 4.30 -8.29C2.47 -8.29 1.15 -7.48 0.73 -6.06L2.75 -5.72C2.92 -6.25 3.44 -6.67 4.29 -6.67C5.11 -6.67 5.57 -6.27 5.57 -5.57L5.57 -5.54C5.57 -5.00 4.99 -4.94 3.59 -4.80C1.98 -4.65 0.50 -4.12 0.50 -2.29C0.50 -0.67 1.66 0.16 3.22 0.16ZM3.85 -1.39C3.12 -1.39 2.61 -1.71 2.61 -2.35C2.61 -3.01 3.15 -3.33 3.96 -3.44C4.45 -3.51 5.32 -3.63 5.59 -3.82L5.59 -2.93C5.59 -2.06 4.87 -1.39 3.85 -1.39Z"/></g></svg></span>
+    <div class="nombre"><h1 id="tienda">La Encomienda</h1><p id="frase" class="oculto"></p></div>
+    <a id="escribenos" class="escribenos oculto" target="_blank" rel="noopener"></a>
+  </div>
+</header>
+
+<style>
+  main { max-width: 1120px; margin: 0 auto; padding: 14px 14px 120px; }
+  /* ---------- Busqueda y filtros: la talla va primero ---------- */
+  .buscar { position: relative; }
+  .buscar svg.ico { position: absolute; left: 14px; top: 50%; margin-top: -10px; width: 20px; height: 20px; color: var(--suave); }
+  .buscar input { width: 100%; border: 1.5px solid transparent; background: var(--papel); border-radius: 26px; padding: 13px 14px 13px 44px;
+    box-shadow: var(--sombra); outline: none; -webkit-appearance: none; appearance: none; }
+  .buscar input:focus { border-color: var(--verde); }
+  .rotulo { font-family: var(--titulo); font-weight: 400; font-size: 17px; margin: 16px 2px 0; }
+  .chips { display: flex; gap: 7px; overflow-x: auto; padding: 9px 14px 4px; margin: 0 -14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; border: 1.5px solid var(--linea); background: var(--papel); border-radius: 22px; padding: 8px 14px; font-size: 15px; font-weight: 600; min-height: 44px;
+    display: inline-flex; align-items: center; gap: 6px; }
+  .chip small { font-size: 12px; font-weight: 600; color: var(--suave); }
+  .chip.sel { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .chip.sel small { color: #cfe5de; }
+  .chips.tallas .chip { font-family: var(--titulo); font-weight: 400; font-size: 16px; min-width: 52px; justify-content: center; }
+  .chips.tallas .chip small { font-family: var(--cuerpo); }
+  .fila2 { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+  .fila2 .chips { flex: 1; padding-top: 4px; margin-right: 0; padding-right: 4px; }
+  .fila2 select { flex: none; width: 138px; border: 1.5px solid var(--linea); background: var(--papel); border-radius: 22px; padding: 9px 12px; font-size: 15px; font-weight: 600;
+    min-height: 44px; outline: none; }
+  .fila2.solo .chips { display: none; }
+  .fila2 select.activo { border-color: var(--verde); background: var(--verde-claro); }
+  .estado { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin: 14px 2px 10px; font-size: 14px; color: var(--suave); }
+  .estado .izq { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .orden { display: flex; align-items: center; gap: 2px; font-weight: 600; }
+  .orden select { border: 0; background: transparent; color: var(--verde); font-weight: 700; font-size: 14px; padding: 8px 2px; outline: none; }
+  .limpiar { background: none; border: 0; color: var(--verde); font-weight: 700; font-size: 14px; padding: 8px 0; text-decoration: underline; }
+  @media (min-width: 720px) { .fila2 select { width: 180px; } }
+</style>
+<main>
+  <div class="buscar">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input type="search" id="q" placeholder="Buscar: body, Carter's, 2T…" autocomplete="off" aria-label="Buscar prenda">
+  </div>
+  <div id="filtroTalla" class="oculto">
+    <h2 class="rotulo" id="rotTalla">¿Qué talla buscas?</h2>
+    <div class="chips tallas" id="chipsTalla" role="group" aria-labelledby="rotTalla"></div>
+  </div>
+  <div class="fila2 oculto" id="fila2">
+    <div class="chips" id="chipsPara" role="group" aria-label="Para quién"></div>
+    <select id="selTipo" aria-label="Tipo de prenda"></select>
+  </div>
+
+<style>
+  /* ---------- Llego esta semana ---------- */
+  .novedades { margin: 18px 0 4px; }
+  .novedades .rotulo { margin: 0 2px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .novedades .rotulo small { font-family: var(--cuerpo); font-weight: 600; font-size: 13px; color: var(--suave); }
+  .tira { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 14px 14px; margin: 0 -14px; scrollbar-width: none; }
+  .tira::-webkit-scrollbar { display: none; }
+  .tira .ficha { flex: none; width: 46%; max-width: 210px; scroll-snap-align: start; }
+  @media (min-width: 720px) { .tira .ficha { width: 200px; } }
+  .costura { border: 0; height: 5px; background: var(--correo); border-radius: 3px; opacity: .85; margin: 8px 0 0; }
+</style>
+  <section class="novedades oculto" id="novedades" aria-labelledby="rotNuevas">
+    <h2 class="rotulo" id="rotNuevas"><span>Llegó la encomienda</span><small id="cuantasNuevas"></small></h2>
+    <div class="tira" id="tira"></div>
+    <hr class="costura">
+  </section>
+
+<style>
+  /* ---------- Prendas como etiquetas colgantes ---------- */
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px; }
+  .rejilla.cascada .ficha { animation: entra .34s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .rejilla.cascada .ficha:nth-child(2) { animation-delay: .04s; } .rejilla.cascada .ficha:nth-child(3) { animation-delay: .08s; }
+  .rejilla.cascada .ficha:nth-child(4) { animation-delay: .12s; } .rejilla.cascada .ficha:nth-child(n+5) { animation-delay: .16s; }
+  @keyframes entra { from { opacity: 0; transform: translateY(10px); } }
+  .ficha { position: relative; background: var(--papel); border-radius: 22px 22px 16px 16px; box-shadow: var(--sombra); transform-origin: 50% 10px;
+    display: flex; flex-direction: column; padding-bottom: 12px; cursor: pointer; }
+  .ficha.mece { animation: mece .7s ease-out; }
+  @keyframes mece { 0% { transform: rotate(0); } 25% { transform: rotate(4deg); } 55% { transform: rotate(-3deg); } 80% { transform: rotate(1.2deg); } 100% { transform: rotate(0); } }
+  .ficha.enpedido { box-shadow: 0 0 0 3px var(--hilo), var(--sombra); }
+  .abrir { border: 0; padding: 0; background: none; text-align: left; font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .abrir::after { content: ""; position: absolute; inset: 0; border-radius: 22px 22px 16px 16px; z-index: 1; }
+  .abrir:active { transform: none; }
+  .abrir:focus-visible { outline: none; }
+  .abrir:focus-visible::after { outline: 3px solid var(--hilo); outline-offset: 2px; }
+  .ojal { height: 20px; display: flex; align-items: center; justify-content: center; }
+  .ojal::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 2.5px solid var(--hilo); background: var(--fondo); }
+  .marco { margin: 0 8px; border-radius: 14px; position: relative; overflow: hidden; background: var(--verde-claro); aspect-ratio: 4 / 5;
+    display: flex; align-items: center; justify-content: center; color: #7fa69a; }
+  .marco img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .marco .sinfoto { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; }
+  .marco .sinfoto svg.ico { width: 40px; height: 40px; stroke-width: 1.5; }
+  .talla { position: absolute; left: 7px; top: 7px; max-width: calc(100% - 14px); background: var(--verde); color: #fff; font-family: var(--titulo);
+    font-weight: 400; font-size: 15px; border-radius: 9px; padding: 2px 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pie { padding: 9px 12px 0; display: flex; flex-direction: column; gap: 1px; }
+  .sellos { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+  .sello { font-size: 12px; font-weight: 700; border-radius: 20px; padding: 2px 8px; background: var(--verde-claro); color: var(--verde); white-space: nowrap; }
+  .sello.nueva { background: var(--hilo); color: var(--verde-osc); }
+  .sello.queda { background: var(--rojo-claro); color: var(--rojo); }
+  .pie .sub { font-size: 13px; color: var(--suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .precio { font-family: var(--titulo); font-weight: 400; font-size: 19px; margin-top: 3px; white-space: nowrap; }
+  .precio small { font-family: var(--cuerpo); font-weight: 500; font-size: 12px; color: var(--suave); }
+  .mas { position: absolute; right: 7px; bottom: 7px; z-index: 2; border: 0; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--papel); color: var(--verde); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(19, 48, 44, .3); }
+  .mas svg.ico { width: 22px; height: 22px; stroke-width: 2.6; }
+  .mas.en { background: var(--verde); color: #fff; }
+  .hueso { border-radius: 22px 22px 16px 16px; background: linear-gradient(90deg, #dbe7e3 25%, #f2f7f5 45%, #dbe7e3 65%); background-size: 300% 100%;
+    animation: brillo 1.2s linear infinite; aspect-ratio: 3 / 5; }
+  @keyframes brillo { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  img.espera { background: linear-gradient(90deg, #dbe7e3 25%, #f2f7f5 45%, #dbe7e3 65%); background-size: 300% 100%; animation: brillo 1.2s linear infinite; }
+  .vacio { text-align: center; color: var(--suave); padding: 48px 18px; grid-column: 1 / -1; }
+  .vacio b { display: block; color: var(--tinta); font-family: var(--titulo); font-weight: 400; font-size: 19px; margin-bottom: 6px; }
+  .vacio .btn { display: inline-flex; width: auto; margin-top: 14px; }
+  footer { text-align: center; color: var(--suave); font-size: 13px; padding: 28px 18px 0; max-width: 520px; margin: 0 auto; }
+  .firma { text-align: center; padding: 22px 18px 0; color: var(--suave); font-size: 13px; }
+  .firma b { display: block; font-family: var(--titulo); font-weight: 400; font-size: 20px; color: var(--verde); }
+  .firma::before { content: ""; display: block; width: 120px; height: 6px; margin: 0 auto 12px; background: var(--correo); border-radius: 3px; }
+  @media (min-width: 720px) { .rejilla { grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 16px; } }
+</style>
+  <div class="estado">
+    <span class="izq"><span id="conteo">Cargando el catálogo…</span><button type="button" class="limpiar oculto" id="limpiar" data-act="limpiar">Quitar filtros</button></span>
+    <label class="orden oculto" id="ordenar"><span>Ordenar:</span><select id="selOrden"></select></label>
+  </div>
+  <div class="rejilla" id="rejilla"></div>
+  <footer id="pie"></footer>
+  <p class="firma"><b>La Encomienda</b>Ciénaga, Magdalena</p>
+</main>
+
+<style>
+  /* ---------- Botones, barra de pedido y hojas ---------- */
+  .btn { border: 0; border-radius: 14px; padding: 14px 16px; font-weight: 700; background: var(--verde); color: #fff; width: 100%;
+    display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; min-height: 50px; }
+  .btn.hilo { background: var(--hilo); color: var(--verde-osc); }
+  .btn.wa { background: var(--wa); color: #fff; font-size: 17px; }
+  .btn.wa:active { background: var(--wa-osc); }
+  .btn.gris { background: var(--papel); color: var(--tinta); border: 1.5px solid var(--linea); }
+  .btn.sec { background: var(--verde-claro); color: var(--verde); }
+  #pedidoBar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 7; max-width: 560px; margin: 0 auto;
+    background: var(--verde); color: #fff; border: 0; border-radius: 20px; padding: 9px 9px 9px 16px; display: flex; align-items: center; gap: 12px;
+    text-align: left; box-shadow: 0 8px 22px rgba(19, 48, 44, .35); animation: sube2 .25s ease-out; }
+  #pedidoBar.salta { animation: salta .4s ease-out; }
+  @keyframes sube2 { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes salta { 40% { transform: translateY(-6px); } }
+  #pedidoBar .txt { flex: 1; line-height: 1.2; }
+  #pedidoBar .txt b { display: block; font-family: var(--titulo); font-weight: 400; font-size: 18px; }
+  #pedidoBar .txt small { font-size: 13px; color: #cfe5de; }
+  #pedidoBar .ir { background: var(--hilo); color: var(--verde-osc); border-radius: 14px; padding: 12px 16px; font-weight: 700; flex: none; }
+  .capa { position: fixed; inset: 0; background: rgba(19, 48, 44, .5); z-index: 20; display: flex; align-items: flex-end; justify-content: center; animation: velo .2s ease-out; }
+  @keyframes velo { from { opacity: 0; } }
+  .hoja { background: var(--papel); width: 100%; max-width: 560px; max-height: 94vh; overflow-y: auto; border-radius: 24px 24px 0 0;
+    padding: 10px 18px calc(22px + env(safe-area-inset-bottom)); animation: sube .28s cubic-bezier(.2, .8, .2, 1); -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .hoja::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--linea); margin: 0 auto 10px; }
+  @keyframes sube { from { transform: translateY(100%); } }
+  .capa.sale { animation: velo .18s ease-in reverse forwards; }
+  .capa.sale .hoja { animation: sube .18s ease-in reverse forwards; }
+  @media (min-width: 720px) { .capa { align-items: center; } .hoja { border-radius: 24px; } }
+  .cerrar { float: right; background: var(--fondo); border: 0; border-radius: 50%; width: 44px; height: 44px; color: var(--suave); display: flex; align-items: center; justify-content: center; }
+  .cerrar svg.ico { width: 18px; height: 18px; }
+  .hoja h2 { font-family: var(--titulo); font-weight: 400; font-size: 24px; margin: 4px 0 2px; line-height: 1.15; }
+  .grande-foto { width: 100%; aspect-ratio: 4 / 5; max-height: 60vh; object-fit: contain; background: var(--fondo); border-radius: 18px; display: block; margin: 10px 0 12px; }
+  .datos { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+  .dato { background: var(--fondo); border-radius: 10px; padding: 5px 10px; font-size: 14px; }
+  .dato.fuerte { background: var(--verde); color: #fff; font-family: var(--titulo); font-weight: 400; font-size: 16px; }
+  .dato.etq { background: var(--hilo-claro); color: var(--hilo-osc); font-weight: 700; }
+  .precio-grande { font-family: var(--titulo); font-weight: 400; font-size: 32px; margin: 10px 0 4px; }
+  .nota { color: var(--suave); font-size: 15px; margin: 6px 0 0; }
+  .botones { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .compartir { display: block; text-align: center; margin-top: 12px; padding: 8px; font-weight: 700; font-size: 14px; }
+  .fino { font-size: 13px; color: var(--suave); }
+  .linea { display: flex; gap: 10px; align-items: flex-start; padding: 11px 0; border-top: 1px solid var(--linea); }
+  .linea .foto { width: 58px; height: 72px; border-radius: 10px; object-fit: cover; flex: none; background: var(--verde-claro); display: flex; align-items: center; justify-content: center; color: #7fa69a; }
+  .linea .info { flex: 1; font-size: 14px; }
+  .linea .info b { display: block; font-size: 15px; }
+  .linea .der { text-align: right; flex: none; font-family: var(--titulo); font-weight: 400; font-size: 17px; white-space: nowrap; }
+  .pasos { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .pasos button { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--linea); background: var(--papel); font-weight: 700; font-size: 18px; line-height: 1; }
+  .quita { background: none; border: 0; color: var(--rojo); font-size: 13px; font-weight: 700; padding: 8px 0; text-decoration: underline; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; background: var(--hilo-claro); border-radius: 14px; padding: 12px 14px; margin-top: 8px;
+    font-family: var(--titulo); font-weight: 400; font-size: 21px; }
+  label.et { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
+  input.campo { width: 100%; border: 1.5px solid var(--linea); border-radius: 12px; padding: 12px 13px; outline: none; }
+  input.campo:focus { border-color: var(--verde); }
+  #toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 12px 18px; border-radius: 14px; z-index: 40;
+    font-size: 14px; font-weight: 600; max-width: 90vw; text-align: center; animation: tostada .25s ease-out; box-shadow: 0 8px 22px rgba(19, 48, 44, .3); }
+  @keyframes tostada { from { opacity: 0; transform: translate(-50%, 12px); } }
+</style>
+<button id="pedidoBar" class="oculto" data-act="verPedido"></button>
+<div id="modal" class="capa oculto"><div class="hoja" id="modalCuerpo" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="oculto" role="status"></div>
+
+<script>
+{
+  'use strict';
+  /*
+   * CATALOGO PARA CLIENTES (pagina publica en GitHub Pages)
+   * Solo LEE las prendas disponibles desde el proyecto "Catálogo" de Apps Script. No puede vender, apartar,
+   * ni cambiar precios: los pedidos llegan por WhatsApp y se registran en la app del inventario.
+   */
+  // Enlace del proyecto "Catálogo" de Apps Script (Implementar > Aplicación web > la URL que termina en /exec):
+  var API = 'https://script.google.com/macros/s/AKfycbz55Za4ZX0a7AnCjeQeE3nm_Blggx9Tq657q5eyIbFW67q8QiSCVvchCbMg1oVtG-p6/exec';
+
+  var LETRAS = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
+  var GENEROS = ['Bebé niña', 'Bebé niño', 'Niña', 'Niño', 'Unisex', 'Mujer', 'Hombre'];
+  var PAIS = '57';
+  var PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+  var ICONOS = {
+    percha: '<path d="M12 8V7a2 2 0 1 0-2-2"/><path d="M12 8l8.6 6.1a1.05 1.05 0 0 1-.6 1.9H4a1.05 1.05 0 0 1-.6-1.9L12 8z"/>',
+    mas: '<path d="M12 5v14M5 12h14"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    equis: '<path d="M6 6l12 12M18 6L6 18"/>',
+    bolsa: '<path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    mensaje: '<path d="M5 19l1.2-3.7A7.5 7.5 0 1 1 9 18.1L5 19z"/>'
+  };
+  function ico(n) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + ICONOS[n] + '</svg>'; }
+
+  var D = { cargado: false, version: '', tienda: '', frase: '', whatsapp: '', precios: true, prendas: [], porCod: {}, marcarNuevas: false };
+  var F = { q: '', para: '', talla: '', tipo: '', orden: 'nuevo' };
+  var P = [];                 // mi pedido: [{c: codigo, n: cantidad}]
+  var RESPALDO = {}, FALLO = {}, colaRespaldo = [], esperaRespaldo = null;
+  var abierta = '', modalTipo = '', modalT = null, pedirAlCargar = '';
+
+  // ---------- Utilidades ----------
+  function $(s) { return document.querySelector(s); }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function cop(n) { return '$' + String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function clave(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''); }
+  function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } }
+  function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  /** En el inventario "Nuevo con etiqueta" es lo que viene marcado por defecto: al cliente solo se le dice si es nueva o usada. */
+  function estado(p) { return /^nuevo/i.test(p.cn || '') || !p.cn ? 'Nuevo' : p.cn; }
+  function usada(p) { return estado(p) !== 'Nuevo'; }
+  function nombre(p) { return [p.t, p.m].filter(Boolean).join(' ') || 'Prenda'; }
+  function telWa(n) { var d = String(n || '').replace(/[^\d]/g, ''); return d.length === 10 ? PAIS + d : d; }
+  function enlaceWa(texto, sinNumero) { return 'https://wa.me/' + (sinNumero ? '' : telWa(D.whatsapp)) + '?text=' + encodeURIComponent(texto); }
+  function enlacePrenda(c) { return location.origin + location.pathname + '?p=' + encodeURIComponent(c); }
+  var toastT = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.className = 'oculto'; void t.offsetWidth;
+    t.textContent = msg; t.className = '';
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.className = 'oculto'; }, 3200);
+  }
+  function api(params) {
+    var qs = Object.keys(params).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
+    return fetch(API + '?' + qs, { redirect: 'follow' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function (r) {
+      if (!r || !r.ok) throw new Error((r && r.error) || 'error');
+      return r;
+    });
+  }
+
+  // ---------- Fotos: archivo publico de Drive; si no abre, el catalogo la manda como texto ----------
+  function urlFoto(p, ancho) {
+    if (!p.f) return '';
+    if (/^(data:|https?:)/.test(p.f)) return p.f;
+    return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(p.f) + '=w' + ancho;
+  }
+  function srcFoto(p, ancho) { return RESPALDO[p.c] || urlFoto(p, ancho); }
+  function fotoFallo(img) {
+    var c = img.getAttribute('data-c');
+    if (!c || FALLO[c] || img.src === RESPALDO[c]) return;
+    if (RESPALDO[c]) { img.src = RESPALDO[c]; return; }
+    img.classList.add('espera');
+    if (colaRespaldo.indexOf(c) < 0) colaRespaldo.push(c);
+    clearTimeout(esperaRespaldo);
+    esperaRespaldo = setTimeout(pedirRespaldo, 120);
+  }
+  // Los errores de imagen no suben por la pagina: se escuchan en la bajada (true).
+  document.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'IMG' && e.target.hasAttribute('data-c')) fotoFallo(e.target); }, true);
+  function pedirRespaldo() {
+    var lote = colaRespaldo.splice(0, 8);
+    if (!lote.length) return;
+    api({ que: 'fotos', c: lote.join(',') }).then(function (r) {
+      lote.forEach(function (c) {
+        var u = r.fotos && r.fotos[c];
+        if (u) RESPALDO[c] = u; else FALLO[c] = 1;
+        var imgs = document.querySelectorAll('img[data-c="' + c + '"]');
+        for (var i = 0; i < imgs.length; i++) {
+          imgs[i].classList.remove('espera');
+          if (u) imgs[i].src = u; else imgs[i].outerHTML = '<span class="sinfoto">' + ico('percha') + 'Foto pronto</span>';
+        }
+      });
+    }).catch(function () { lote.forEach(function (c) { FALLO[c] = 1; }); }).then(function () { if (colaRespaldo.length) pedirRespaldo(); });
+  }
+  function htmlImg(p, clase, ancho) {
+    return '<img class="' + clase + '" alt="' + esc(nombre(p) + (p.ta ? ', talla ' + p.ta : '')) + '" data-c="' + esc(p.c) + '" loading="lazy" decoding="async"' +
+      ' src="' + esc(srcFoto(p, ancho)) + '">';
+  }
+
+  // ---------- Datos ----------
+  function cargar(primera) {
+    if (API.indexOf('https://') !== 0) {
+      $('#conteo').textContent = '';
+      $('#rejilla').innerHTML = '<div class="vacio"><b>Falta conectar el catálogo</b>Pega el enlace del proyecto Catálogo en la línea API de este archivo.</div>';
+      return Promise.resolve();
+    }
+    if (primera) pintarHuesos();
+    return api(D.version && !primera ? { que: 'datos', v: D.version } : { que: 'datos' }).then(function (r) {
+      if (r.igual) return;
+      aplicar(r, primera);
+    }).catch(function () {
+      if (!D.cargado) {
+        $('#conteo').textContent = '';
+        $('#rejilla').innerHTML = '<div class="vacio"><b>No se pudo cargar el catálogo</b>Revisa tu conexión a internet.<br>' +
+          '<button class="btn" data-act="reintentar">Intentar de nuevo</button></div>';
+      }
+    });
+  }
+  function aplicar(r, primera) {
+    D.cargado = true;
+    D.version = r.v || ''; D.tienda = r.tienda || ''; D.frase = r.frase || ''; D.whatsapp = r.whatsapp || '';
+    D.precios = r.precios !== false;
+    D.prendas = r.prendas || [];
+    D.porCod = {};
+    D.prendas.forEach(function (p, i) { p.i = i; D.porCod[p.c] = p; });
+    // "Llego esta semana" destaca lo nuevo; si casi todo es nuevo (como al empezar) no dice nada y no se muestra.
+    var nuevas = D.prendas.filter(function (p) { return p.nu; }).length;
+    D.marcarNuevas = nuevas > 0 && nuevas <= Math.max(3, D.prendas.length * 0.35);
+    pintarCabecera();
+    revisarPedido(!primera);
+    pintarFiltros();
+    pintarTodo(primera);
+    pintarBarra();
+    if (modalTipo === 'prenda' && !D.porCod[abierta]) { cerrarModal(); toast('Esa prenda acaba de venderse.'); }
+    if (pedirAlCargar) {
+      var c = pedirAlCargar; pedirAlCargar = '';
+      if (D.porCod[c]) verPrenda(c); else toast('Esa prenda ya se vendió. Mira las demás.');
+    }
+  }
+  function pintarCabecera() {
+    var t = D.tienda || 'La Encomienda';
+    $('#tienda').textContent = t;
+    document.title = t + ', catálogo';
+    var f = $('#frase');
+    f.textContent = D.frase; f.classList.toggle('oculto', !D.frase);
+    var w = $('#escribenos');
+    w.classList.toggle('oculto', !D.whatsapp);
+    if (D.whatsapp) { w.href = enlaceWa('Hola, vi el catálogo y tengo una pregunta.'); w.innerHTML = ico('mensaje') + 'Escríbenos'; }
+    $('#pie').textContent = (D.precios ? 'Precios en pesos colombianos. ' : '') +
+      (D.whatsapp ? 'Haz tu pedido por WhatsApp: ahí te confirmamos que la prenda sigue disponible y cómo pagar.' : 'Las prendas se venden según disponibilidad.');
+  }
+  /** Saca del pedido lo que ya se vendio mientras el cliente miraba. */
+  function revisarPedido(avisar) {
+    var fuera = [];
+    P = P.filter(function (x) {
+      var p = D.porCod[x.c];
+      if (!p) { fuera.push(x.c); return false; }
+      if (x.n > p.n) x.n = p.n;
+      return true;
+    });
+    if (fuera.length) { guardarPedido(); if (avisar !== false) toast(fuera.length === 1 ? 'Una prenda de tu pedido ya se vendió y la quitamos.' : fuera.length + ' prendas de tu pedido ya se vendieron y las quitamos.'); }
+  }
+
+  // ---------- Filtros ----------
+  /*
+   * Orden de las tallas por edad, se escriban como se escriban: NB, 3M, 3-6M, 12-18M, 2T, 4-5T, 6, 10-12T, 14T...
+   * Primero meses, luego T y numeros por anos, luego letras (XS, S, M...). Lo que no se entienda va al final.
+   */
+  function pesoTalla(t) {
+    var s = String(t || '').toUpperCase().replace(/\s+/g, '').replace('AÑOS', 'Y');
+    if (s === 'NB' || s === 'RN') return 0;
+    var m = /^(\d+)(?:-(\d+))?M$/.exec(s);
+    if (m) return Number(m[1]) / 12 + (m[2] ? Number(m[2]) / 12000 : 0);
+    m = /^(\d+)(?:-(\d+))?(T|Y)?$/.exec(s);
+    if (m) return Number(m[1]) + (m[2] ? Number(m[2]) / 1000 : 0) + (m[3] === 'T' ? 0.0001 : 0.0002);
+    var i = LETRAS.indexOf(s);
+    if (i >= 0) return 100 + i;
+    return 1000;
+  }
+  function ordenTallas(lista) {
+    return lista.sort(function (a, b) { return pesoTalla(a) - pesoTalla(b) || a.localeCompare(b, 'es', { numeric: true }); });
+  }
+  function orden(lista, base) {
+    return lista.sort(function (a, b) {
+      var ia = base.indexOf(a), ib = base.indexOf(b);
+      if (ia < 0 && ib < 0) return a.localeCompare(b, 'es', { numeric: true });
+      if (ia < 0) return 1;
+      if (ib < 0) return -1;
+      return ia - ib;
+    });
+  }
+  function conteo(campo, sin) {
+    var m = {};
+    D.prendas.forEach(function (p) {
+      if (!p[campo]) return;
+      if (sin !== 'para' && F.para && p.g !== F.para) return;
+      if (sin !== 'talla' && F.talla && p.ta !== F.talla) return;
+      if (sin !== 'tipo' && F.tipo && p.t !== F.tipo) return;
+      m[p[campo]] = (m[p[campo]] || 0) + 1;
+    });
+    return m;
+  }
+  function pintarFiltros() {
+    var porTalla = conteo('ta', 'talla'), tallas = ordenTallas(Object.keys(porTalla));
+    if (F.talla && tallas.indexOf(F.talla) < 0) F.talla = '';
+    $('#filtroTalla').classList.toggle('oculto', tallas.length < 2 && !F.talla);
+    $('#chipsTalla').innerHTML = [''].concat(tallas).map(function (t) {
+      var n = t ? porTalla[t] || 0 : 0;
+      return '<button type="button" class="chip' + (F.talla === t ? ' sel' : '') + '" data-act="talla" data-v="' + esc(t) + '" aria-pressed="' + (F.talla === t) + '">' +
+        (t ? esc(t) + ' <small>' + n + '</small>' : 'Todas') + '</button>';
+    }).join('');
+    var paras = orden(Object.keys(conteo('g', 'para')), GENEROS);
+    if (F.para && paras.indexOf(F.para) < 0) F.para = '';
+    $('#chipsPara').innerHTML = paras.length < 2 && !F.para ? '' : [''].concat(paras).map(function (g) {
+      return '<button type="button" class="chip' + (F.para === g ? ' sel' : '') + '" data-act="para" data-v="' + esc(g) + '" aria-pressed="' + (F.para === g) + '">' + (g ? esc(g) : 'Todo') + '</button>';
+    }).join('');
+    var tipos = Object.keys(conteo('t', 'tipo')).sort(function (a, b) { return a.localeCompare(b, 'es'); });
+    if (F.tipo && tipos.indexOf(F.tipo) < 0) F.tipo = '';
+    var st = $('#selTipo');
+    st.innerHTML = '<option value="">Todo tipo</option>' + tipos.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
+    st.value = F.tipo;
+    st.classList.toggle('activo', !!F.tipo);
+    st.classList.toggle('oculto', tipos.length < 2 && !F.tipo);
+    var ords = [['nuevo', 'Lo más nuevo']];
+    if (D.precios) ords.push(['barato', 'Menor precio'], ['caro', 'Mayor precio']);
+    if (!D.precios && F.orden !== 'nuevo') F.orden = 'nuevo';
+    var so = $('#selOrden');
+    so.innerHTML = ords.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
+    so.value = F.orden;
+    $('#ordenar').classList.toggle('oculto', ords.length < 2 || !D.prendas.length);
+    var conPara = !!$('#chipsPara').innerHTML;
+    $('#fila2').classList.toggle('oculto', !conPara && st.classList.contains('oculto'));
+    $('#fila2').classList.toggle('solo', !conPara);
+  }
+  function hayFiltro() { return !!(F.q || F.para || F.talla || F.tipo); }
+  function filtradas() {
+    var palabras = F.q.toLowerCase().split(/\s+/).map(clave).filter(Boolean);
+    var r = D.prendas.filter(function (p) {
+      if (F.para && p.g !== F.para) return false;
+      if (F.talla && p.ta !== F.talla) return false;
+      if (F.tipo && p.t !== F.tipo) return false;
+      if (palabras.length) {
+        var texto = clave([p.c, p.t, p.m, p.ta, p.g, p.co, estado(p), p.d].join(' '));
+        for (var i = 0; i < palabras.length; i++) if (texto.indexOf(palabras[i]) < 0) return false;
+      }
+      return true;
+    });
+    if (F.orden === 'barato') r.sort(function (a, b) { return (a.p || 0) - (b.p || 0) || a.i - b.i; });
+    else if (F.orden === 'caro') r.sort(function (a, b) { return (b.p || 0) - (a.p || 0) || a.i - b.i; });
+    else r.sort(function (a, b) { return a.i - b.i; });
+    return r;
+  }
+
+  // ---------- Prendas ----------
+  function pintarHuesos() {
+    $('#rejilla').className = 'rejilla';
+    $('#rejilla').innerHTML = new Array(7).join('<div class="hueso"></div>');
+  }
+  function enPedido(c) { for (var i = 0; i < P.length; i++) if (P[i].c === c) return P[i]; return null; }
+  function htmlPrecio(p) {
+    if (!D.precios) return '';
+    return '<span class="precio">' + cop(p.p) + (p.n > 1 ? ' <small>c/u</small>' : '') + '</span>';
+  }
+  /** Un solo sello por prenda, el que mas le importa al cliente (si es usada, eso primero). En la tira de novedades no se repite "Recién llegó". */
+  function htmlSellos(p, enTira) {
+    var s = '';
+    if (usada(p)) s = '<span class="sello">' + esc(estado(p)) + '</span>';
+    else if (p.u) s = '<span class="sello queda">Queda 1</span>';
+    else if (p.nu && D.marcarNuevas && !enTira) s = '<span class="sello nueva">Recién llegó</span>';
+    return s ? '<span class="sellos">' + s + '</span>' : '';
+  }
+  function htmlFicha(p, enTira) {
+    var it = enPedido(p.c);
+    return '<article class="ficha' + (it ? ' enpedido' : '') + '" data-ficha="' + esc(p.c) + '"><span class="ojal"></span><span class="marco">' +
+      (p.f ? htmlImg(p, '', 480) : '<span class="sinfoto">' + ico('percha') + 'Foto pronto</span>') +
+      (p.ta ? '<span class="talla">' + esc(p.ta) + '</span>' : '') +
+      (D.whatsapp ? '<button class="mas' + (it ? ' en' : '') + '" data-act="alternar" data-c="' + esc(p.c) + '" aria-label="' + (it ? 'Quitar de mi pedido: ' : 'Agregar a mi pedido: ') + esc(nombre(p)) + '">' + ico(it ? 'check' : 'mas') + '</button>' : '') +
+      '</span><span class="pie">' + htmlSellos(p, enTira === true) + '<button class="abrir" data-act="ver" data-c="' + esc(p.c) + '" aria-label="Ver ' + esc(nombre(p) + (p.ta ? ', talla ' + p.ta : '')) + '">' + esc(p.t || 'Prenda') + '</button>' +
+      '<span class="sub">' + esc([p.m, p.g].filter(Boolean).join(', ')) + '</span>' + htmlPrecio(p) + '</span></article>';
+  }
+  function pintarTodo(animar) {
+    pintarNovedades();
+    pintarRejilla(animar);
+  }
+  function pintarNovedades() {
+    var nuevas = D.prendas.filter(function (p) { return p.nu; });
+    var ver = D.marcarNuevas && !hayFiltro() && nuevas.length > 0;
+    $('#novedades').classList.toggle('oculto', !ver);
+    if (!ver) { $('#tira').innerHTML = ''; return; }
+    $('#cuantasNuevas').textContent = (nuevas.length === 1 ? '1 prenda nueva' : nuevas.length + ' prendas nuevas') + ' esta semana';
+    $('#tira').innerHTML = nuevas.map(function (p) { return htmlFicha(p, true); }).join('');
+  }
+  function pintarRejilla(animar) {
+    var r = filtradas(), cont = $('#rejilla');
+    $('#limpiar').classList.toggle('oculto', !hayFiltro());
+    var total = D.prendas.length;
+    $('#conteo').textContent = hayFiltro()
+      ? r.length + (r.length === 1 ? ' prenda' : ' prendas') + ' de ' + total
+      : total + (total === 1 ? ' prenda disponible' : ' prendas disponibles');
+    if (!r.length) {
+      cont.className = 'rejilla';
+      cont.innerHTML = total
+        ? '<div class="vacio"><b>No hay prendas con ese filtro</b>Prueba con otra talla o quita los filtros.<br><button class="btn sec" data-act="limpiar">Ver todo el catálogo</button></div>'
+        : '<div class="vacio"><b>Estamos preparando el catálogo</b>Pronto vas a ver aquí la ropa disponible.</div>';
+      return;
+    }
+    cont.className = 'rejilla' + (animar ? ' cascada' : '');
+    cont.innerHTML = r.map(htmlFicha).join('');
+  }
+  function repintarFicha(c) {
+    var p = D.porCod[c];
+    if (!p) return;
+    var fs = document.querySelectorAll('.ficha[data-ficha="' + c + '"]');
+    for (var i = 0; i < fs.length; i++) fs[i].outerHTML = htmlFicha(p, !!fs[i].closest('#tira'));
+  }
+
+  // ---------- Hojas ----------
+  function abrirModal(tipo, html) {
+    clearTimeout(modalT);
+    modalTipo = tipo;
+    $('#toast').className = 'oculto';
+    var c = $('#modal');
+    c.classList.remove('sale');
+    $('#modalCuerpo').innerHTML = html;
+    c.classList.remove('oculto');
+    $('#modalCuerpo').scrollTop = 0;
+  }
+  function cerrarModal() {
+    if (!modalTipo) return;
+    modalTipo = ''; abierta = '';
+    var c = $('#modal');
+    c.classList.add('sale');
+    clearTimeout(modalT);
+    modalT = setTimeout(function () { c.classList.add('oculto'); c.classList.remove('sale'); $('#modalCuerpo').innerHTML = ''; }, 180);
+  }
+  function botonCerrar() { return '<button class="cerrar" data-act="cerrar" aria-label="Cerrar">' + ico('equis') + '</button>'; }
+  function lineaTexto(p, n) {
+    return (n > 1 ? n + ' × ' : '') + p.c + ', ' + nombre(p) + (p.ta ? ', talla ' + p.ta : '') +
+      (D.precios ? ', ' + cop(p.p) + (n > 1 ? ' c/u' : '') : '');
+  }
+  function htmlPrenda(p) {
+    var it = enPedido(p.c);
+    var h = botonCerrar() + '<span class="fino">' + esc(p.c) + '</span><h2>' + esc(nombre(p)) + '</h2>' + (p.f ? htmlImg(p, 'grande-foto', 900) : '') +
+      '<div class="datos">' + (p.ta ? '<span class="dato fuerte">Talla ' + esc(p.ta) + '</span>' : '') +
+      (usada(p) ? '<span class="dato etq">' + esc(estado(p)) + '</span>' : '<span class="dato">Nuevo</span>') +
+      [p.g, p.co].filter(Boolean).map(function (x) { return '<span class="dato">' + esc(x) + '</span>'; }).join('') + '</div>' +
+      (p.d ? '<p class="nota">' + esc(p.d) + '</p>' : '') +
+      (D.precios ? '<div class="precio-grande">' + cop(p.p) + '</div>' : '') +
+      (p.u ? '<p class="fino" style="margin:0">Es la última que queda.</p>' : p.n > 1 ? '<p class="fino" style="margin:0">Hay ' + p.n + ' disponibles</p>' : '');
+    if (D.whatsapp) {
+      h += '<div class="botones">' +
+        '<a class="btn wa" target="_blank" rel="noopener" href="' + esc(enlaceWa('Hola, la quiero: ' + lineaTexto(p, 1) + '. ¿Sigue disponible?')) + '">' +
+        ico('mensaje') + 'La quiero</a>' +
+        '<button class="btn ' + (it ? 'gris' : 'sec') + '" data-act="alternar" data-c="' + esc(p.c) + '" data-cerrar="1">' + ico(it ? 'equis' : 'bolsa') +
+        (it ? 'Quitar de mi pedido' : 'Agregar a mi pedido (para pedir varias)') + '</button></div>';
+    }
+    h += '<a class="compartir" target="_blank" rel="noopener" href="' + esc(enlaceWa('Mira esta prenda: ' + nombre(p) + (p.ta ? ', talla ' + p.ta : '') +
+      (D.precios ? ', ' + cop(p.p) : '') + '\n' + enlacePrenda(p.c), true)) + '">Compartir esta prenda con alguien</a>';
+    return h;
+  }
+  function verPrenda(c) {
+    var p = D.porCod[c];
+    if (!p) return;
+    abierta = c;
+    abrirModal('prenda', htmlPrenda(p));
+  }
+
+  // ---------- Mi pedido ----------
+  function guardarPedido() { guardar('catalogo_pedido', JSON.stringify(P)); }
+  function cuentaPedido() {
+    var n = 0, total = 0;
+    P.forEach(function (x) { var p = D.porCod[x.c]; if (!p) return; n += x.n; total += (p.p || 0) * x.n; });
+    return { n: n, total: total };
+  }
+  function pintarBarra() {
+    var b = $('#pedidoBar'), k = cuentaPedido();
+    var hay = D.whatsapp && k.n > 0;
+    b.classList.toggle('oculto', !hay);
+    if (!hay) return;
+    b.innerHTML = ico('bolsa') + '<span class="txt"><b>Mi pedido' + (D.precios ? ': ' + cop(k.total) : '') + '</b><small>' + k.n + (k.n === 1 ? ' prenda' : ' prendas') +
+      '</small></span><span class="ir">Enviar</span>';
+  }
+  function textoPedido() {
+    var t = 'Hola, quiero pedir estas prendas del catálogo:\n\n';
+    P.forEach(function (x, i) { var p = D.porCod[x.c]; if (p) t += (i + 1) + '. ' + lineaTexto(p, x.n) + '\n'; });
+    if (D.precios) t += '\nTotal: ' + cop(cuentaPedido().total) + '\n';
+    var nom = (leer('catalogo_nombre') || '').trim();
+    if (nom) t += 'Mi nombre: ' + nom + '\n';
+    return t + '\n¿Me confirmas si están disponibles?';
+  }
+  function htmlPedido() {
+    var k = cuentaPedido();
+    return botonCerrar() + '<h2>Mi pedido</h2><p class="fino" style="margin:2px 0 8px">Lo envías por WhatsApp y ahí te confirmamos que todo sigue disponible y cómo pagar. Todavía no está apartado.</p>' +
+      P.map(function (x) {
+        var p = D.porCod[x.c];
+        if (!p) return '';
+        return '<div class="linea">' + (p.f ? htmlImg(p, 'foto', 240) : '<span class="foto">' + ico('percha') + '</span>') +
+          '<div class="info"><b>' + esc(nombre(p)) + '</b>' + (p.ta ? 'Talla ' + esc(p.ta) + ', ' : '') + esc(p.c) +
+          (p.n > 1 ? '<br><span class="pasos"><button type="button" data-act="cant" data-c="' + esc(p.c) + '" data-d="-1" aria-label="Una menos">−</button><b>' + x.n +
+            '</b><button type="button" data-act="cant" data-c="' + esc(p.c) + '" data-d="1" aria-label="Una más">+</button><span class="fino">de ' + p.n + '</span></span>' : '') +
+          '<br><button type="button" class="quita" data-act="quitar" data-c="' + esc(p.c) + '">Quitar</button></div>' +
+          (D.precios ? '<div class="der">' + cop((p.p || 0) * x.n) + '</div>' : '') + '</div>';
+      }).join('') +
+      (D.precios ? '<div class="total"><span>Total</span><span>' + cop(k.total) + '</span></div>' : '') +
+      '<label class="et" for="nomCliente">Tu nombre</label>' +
+      '<input class="campo" type="text" id="nomCliente" value="' + esc(leer('catalogo_nombre') || '') + '" placeholder="Para saber quién hace el pedido" autocomplete="name" autocapitalize="words">' +
+      '<div class="botones"><a class="btn wa" id="enviarPedido" target="_blank" rel="noopener" href="' + esc(enlaceWa(textoPedido())) + '">' + ico('mensaje') +
+      'Enviar pedido por WhatsApp</a><button class="btn gris" data-act="cerrar">Seguir mirando</button></div>';
+  }
+  function verPedido() {
+    if (!P.length) return;
+    abrirModal('pedido', htmlPedido());
+  }
+  function alternar(c, desdeDetalle) {
+    var p = D.porCod[c];
+    if (!p) return;
+    var it = enPedido(c);
+    if (it) P = P.filter(function (x) { return x.c !== c; });
+    else P.push({ c: c, n: 1 });
+    guardarPedido();
+    repintarFicha(c);
+    if (!it) {
+      var fs = document.querySelectorAll('.ficha[data-ficha="' + c + '"]');
+      for (var i = 0; i < fs.length; i++) { fs[i].classList.add('mece'); }
+      setTimeout(function () { var q = document.querySelectorAll('.ficha.mece'); for (var j = 0; j < q.length; j++) q[j].classList.remove('mece'); }, 800);
+    }
+    var b = $('#pedidoBar');
+    pintarBarra();
+    if (!it) { b.classList.remove('salta'); void b.offsetWidth; b.classList.add('salta'); }
+    if (desdeDetalle) { cerrarModal(); toast(it ? 'La quitamos de tu pedido.' : 'Agregada a tu pedido.'); }
+  }
+
+  // ---------- Toques ----------
+  function filtrar() { pintarFiltros(); pintarTodo(true); }
+  var acciones = {
+    ver: function (d) { verPrenda(d.c); },
+    alternar: function (d) { alternar(d.c, !!d.cerrar); },
+    cerrar: cerrarModal,
+    verPedido: verPedido,
+    reintentar: function () { cargar(true); },
+    talla: function (d) { F.talla = F.talla === d.v ? '' : d.v; filtrar(); },
+    para: function (d) { F.para = F.para === d.v ? '' : d.v; filtrar(); },
+    limpiar: function () {
+      F.q = F.para = F.talla = F.tipo = '';
+      $('#q').value = '';
+      filtrar();
+    },
+    cant: function (d) {
+      var x = enPedido(d.c), p = D.porCod[d.c];
+      if (!x || !p) return;
+      x.n = Math.max(1, Math.min(p.n, x.n + Number(d.d)));
+      guardarPedido(); pintarBarra();
+      $('#modalCuerpo').innerHTML = htmlPedido();
+    },
+    quitar: function (d) {
+      P = P.filter(function (x) { return x.c !== d.c; });
+      guardarPedido(); pintarBarra(); repintarFicha(d.c);
+      if (P.length) $('#modalCuerpo').innerHTML = htmlPedido(); else cerrarModal();
+    }
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (b) { var fn = acciones[b.dataset.act]; if (fn) { e.preventDefault(); fn(b.dataset); } return; }
+    if (e.target.id === 'modal') cerrarModal();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarModal(); });
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'q') { F.q = e.target.value; pintarNovedades(); pintarRejilla(false); $('#limpiar').classList.toggle('oculto', !hayFiltro()); }
+    else if (e.target.id === 'nomCliente') {
+      guardar('catalogo_nombre', e.target.value);
+      var a = $('#enviarPedido');
+      if (a) a.href = enlaceWa(textoPedido());
+    }
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'selTipo') { F.tipo = e.target.value; filtrar(); }
+    else if (e.target.id === 'selOrden') { F.orden = e.target.value; pintarRejilla(true); }
+  });
+
+  // ---------- Se mantiene al dia: si se vende algo, desaparece ----------
+  function revisarCambios() { if (!document.hidden && D.cargado) cargar(false); }
+  setInterval(revisarCambios, 90000);
+  document.addEventListener('visibilitychange', revisarCambios);
+
+  // ---------- Inicio ----------
+  try { var g = JSON.parse(leer('catalogo_pedido') || '[]'); if (g && g.length) P = g.filter(function (x) { return x && x.c && x.n >= 1; }); } catch (e) { P = []; }
+  try { var pedida = new URLSearchParams(location.search).get('p'); if (pedida) pedirAlCargar = String(pedida).toUpperCase(); } catch (e) { /* sin parametros */ }
+  cargar(true);
+}
+</script>
+</body>
+</html>
