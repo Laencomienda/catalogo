@@ -86,12 +86,42 @@
 <style>
   main { max-width: 1120px; margin: 0 auto; padding: 14px 14px 120px; }
   /* ---------- Busqueda y filtros: la talla va primero ---------- */
-  .buscar { position: relative; }
+  /* Barra fija arriba: buscar y el boton Filtrar, siempre a mano al bajar por las prendas */
+  .barra { position: sticky; top: 0; z-index: 6; display: flex; gap: 8px; align-items: center; margin: -14px -14px 0; padding: 12px 14px 8px;
+    background: var(--fondo); transition: box-shadow .2s ease; }
+  .barra.pegada { box-shadow: 0 6px 14px rgba(19, 48, 44, .10); }
+  .buscar { position: relative; flex: 1; }
   .buscar svg.ico { position: absolute; left: 14px; top: 50%; margin-top: -10px; width: 20px; height: 20px; color: var(--suave); }
   .buscar input { width: 100%; border: 1.5px solid transparent; background: var(--papel); border-radius: 26px; padding: 13px 14px 13px 44px;
     box-shadow: var(--sombra); outline: none; -webkit-appearance: none; appearance: none; }
   .buscar input:focus { border-color: var(--verde); }
   .rotulo { font-family: var(--titulo); font-weight: 400; font-size: 17px; margin: 16px 2px 0; }
+  .filtrar { flex: none; display: inline-flex; align-items: center; gap: 7px; border: 0; background: var(--verde); color: #fff; border-radius: 26px;
+    padding: 0 16px 0 14px; height: 50px; font-weight: 700; font-size: 15px; box-shadow: var(--sombra); }
+  .filtrar svg.ico { width: 20px; height: 20px; }
+  .filtrar b { min-width: 21px; height: 21px; border-radius: 11px; background: var(--hilo); color: var(--verde-osc); font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; }
+  .chips.tallas { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); }
+  .activos { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--verde-claro); color: var(--verde-osc); border-radius: 18px;
+    padding: 6px 10px 6px 13px; font-weight: 600; font-size: 14px; min-height: 38px; }
+  .pill svg.ico { width: 15px; height: 15px; stroke-width: 2.6; }
+  /* Hoja de filtros */
+  .hoja.con-pie { padding-bottom: 0; }
+  .grupo { margin: 18px 0 0; }
+  .grupo h3 { font-family: var(--titulo); font-weight: 400; font-size: 19px; margin: 0 0 9px; }
+  .grupo .sub { display: block; font-size: 13px; font-weight: 600; color: var(--suave); margin: 12px 0 7px; }
+  .grupo .sub:first-of-type { margin-top: 0; }
+  .opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opciones.tallas .chip { font-family: var(--titulo); font-weight: 400; font-size: 16px; min-width: 56px; justify-content: center; }
+  .opciones.tallas .chip small { font-family: var(--cuerpo); }
+  .orden3 { display: flex; background: #dce8e4; border-radius: 14px; padding: 3px; }
+  .orden3 button { flex: 1; border: 0; background: none; border-radius: 11px; padding: 8px 4px; font-weight: 600; font-size: 14px; color: var(--suave); min-height: 44px; }
+  .orden3 button.sel { background: var(--papel); color: var(--verde); box-shadow: 0 1px 3px rgba(19, 48, 44, .15); }
+  .pie-filtros { position: sticky; bottom: 0; display: flex; gap: 8px; background: var(--papel); margin: 22px -18px 0; padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--linea); z-index: 2; }
+  .pie-filtros .btn { flex: 1; }
+  .pie-filtros .btn.gris { flex: none; width: auto; padding: 14px 18px; }
   .chips { display: flex; gap: 7px; overflow-x: auto; padding: 9px 14px 4px; margin: 0 -14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; border: 1.5px solid var(--linea); background: var(--papel); border-radius: 22px; padding: 8px 14px; font-size: 15px; font-weight: 600; min-height: 44px;
@@ -101,32 +131,20 @@
   .chip.sel small { color: #cfe5de; }
   .chips.tallas .chip { font-family: var(--titulo); font-weight: 400; font-size: 16px; min-width: 52px; justify-content: center; }
   .chips.tallas .chip small { font-family: var(--cuerpo); }
-  .fila2 { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
-  .fila2 .chips { flex: 1; padding-top: 4px; margin-right: 0; padding-right: 4px; }
-  .fila2 select { flex: none; width: 138px; border: 1.5px solid var(--linea); background: var(--papel); border-radius: 22px; padding: 9px 12px; font-size: 15px; font-weight: 600;
-    min-height: 44px; outline: none; }
-  .fila2.solo .chips { display: none; }
-  .fila2 select.activo { border-color: var(--verde); background: var(--verde-claro); }
   .estado { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin: 14px 2px 10px; font-size: 14px; color: var(--suave); }
   .estado .izq { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .orden { display: flex; align-items: center; gap: 2px; font-weight: 600; }
-  .orden select { border: 0; background: transparent; color: var(--verde); font-weight: 700; font-size: 14px; padding: 8px 2px; outline: none; }
   .limpiar { background: none; border: 0; color: var(--verde); font-weight: 700; font-size: 14px; padding: 8px 0; text-decoration: underline; }
-  @media (min-width: 720px) { .fila2 select { width: 180px; } }
 </style>
 <main>
-  <div class="buscar">
-    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-    <input type="search" id="q" placeholder="Buscar: body, Carter's, 2T…" autocomplete="off" aria-label="Buscar prenda">
+  <div class="barra" id="barra">
+    <div class="buscar">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" id="q" placeholder="Buscar: body, vestido…" autocomplete="off" aria-label="Buscar prenda">
+    </div>
+    <button type="button" class="filtrar oculto" id="btnFiltrar" data-act="filtros" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Filtrar</span><b id="nFiltros" class="oculto"></b></button>
   </div>
-  <div id="filtroTalla" class="oculto">
-    <h2 class="rotulo" id="rotTalla">¿Qué talla buscas?</h2>
-    <div class="chips tallas" id="chipsTalla" role="group" aria-labelledby="rotTalla"></div>
-  </div>
-  <div class="fila2 oculto" id="fila2">
-    <div class="chips" id="chipsPara" role="group" aria-label="Para quién"></div>
-    <select id="selTipo" aria-label="Tipo de prenda"></select>
-  </div>
+  <div class="chips tallas oculto" id="chipsTalla" role="group" aria-label="Talla"></div>
+  <div class="activos oculto" id="activos"></div>
 
 <style>
   /* ---------- Llego esta semana ---------- */
@@ -198,7 +216,6 @@
 </style>
   <div class="estado">
     <span class="izq"><span id="conteo">Cargando el catálogo…</span><button type="button" class="limpiar oculto" id="limpiar" data-act="limpiar">Quitar filtros</button></span>
-    <label class="orden oculto" id="ordenar"><span>Ordenar:</span><select id="selOrden"></select></label>
   </div>
   <div class="rejilla" id="rejilla"></div>
   <footer id="pie"></footer>
@@ -476,37 +493,81 @@
     });
     return m;
   }
+  /** Grupo de una talla, para ordenarlas en la hoja de filtros: meses, años, letras. */
+  function grupoTalla(t) {
+    var w = pesoTalla(t), s = String(t || '').toUpperCase().replace(/\s+/g, '');
+    if (/^(NB|RN)$/.test(s) || /^\d+(-\d+)?M$/.test(s)) return 'Bebés (meses)';
+    if (w < 100) return 'Niños (años)';
+    if (w < 1000) return 'En letras';
+    return 'Otras';
+  }
+  function cuantosFiltros() { return (F.para ? 1 : 0) + (F.talla ? 1 : 0) + (F.tipo ? 1 : 0); }
   function pintarFiltros() {
     var porTalla = conteo('ta', 'talla'), tallas = ordenTallas(Object.keys(porTalla));
     if (F.talla && tallas.indexOf(F.talla) < 0) F.talla = '';
-    $('#filtroTalla').classList.toggle('oculto', tallas.length < 2 && !F.talla);
-    $('#chipsTalla').innerHTML = [''].concat(tallas).map(function (t) {
-      var n = t ? porTalla[t] || 0 : 0;
+    var ct = $('#chipsTalla');
+    ct.classList.toggle('oculto', tallas.length < 2 && !F.talla);
+    ct.innerHTML = [''].concat(tallas).map(function (t) {
       return '<button type="button" class="chip' + (F.talla === t ? ' sel' : '') + '" data-act="talla" data-v="' + esc(t) + '" aria-pressed="' + (F.talla === t) + '">' +
-        (t ? esc(t) + ' <small>' + n + '</small>' : 'Todas') + '</button>';
+        (t ? esc(t) : 'Todas las tallas') + '</button>';
     }).join('');
-    var paras = orden(Object.keys(conteo('g', 'para')), GENEROS);
+    var paras = Object.keys(conteo('g', 'para')), tipos = Object.keys(conteo('t', 'tipo'));
     if (F.para && paras.indexOf(F.para) < 0) F.para = '';
-    $('#chipsPara').innerHTML = paras.length < 2 && !F.para ? '' : [''].concat(paras).map(function (g) {
-      return '<button type="button" class="chip' + (F.para === g ? ' sel' : '') + '" data-act="para" data-v="' + esc(g) + '" aria-pressed="' + (F.para === g) + '">' + (g ? esc(g) : 'Todo') + '</button>';
-    }).join('');
-    var tipos = Object.keys(conteo('t', 'tipo')).sort(function (a, b) { return a.localeCompare(b, 'es'); });
     if (F.tipo && tipos.indexOf(F.tipo) < 0) F.tipo = '';
-    var st = $('#selTipo');
-    st.innerHTML = '<option value="">Todo tipo</option>' + tipos.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
-    st.value = F.tipo;
-    st.classList.toggle('activo', !!F.tipo);
-    st.classList.toggle('oculto', tipos.length < 2 && !F.tipo);
-    var ords = [['nuevo', 'Lo más nuevo']];
-    if (D.precios) ords.push(['barato', 'Menor precio'], ['caro', 'Mayor precio']);
     if (!D.precios && F.orden !== 'nuevo') F.orden = 'nuevo';
-    var so = $('#selOrden');
-    so.innerHTML = ords.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
-    so.value = F.orden;
-    $('#ordenar').classList.toggle('oculto', ords.length < 2 || !D.prendas.length);
-    var conPara = !!$('#chipsPara').innerHTML;
-    $('#fila2').classList.toggle('oculto', !conPara && st.classList.contains('oculto'));
-    $('#fila2').classList.toggle('solo', !conPara);
+    // El boton Filtrar solo si hay algo para escoger
+    var hayOpciones = paras.length > 1 || tipos.length > 1 || tallas.length > 1 || D.precios || cuantosFiltros() > 0;
+    $('#btnFiltrar').classList.toggle('oculto', !D.prendas.length || !hayOpciones);
+    var n = cuantosFiltros(), b = $('#nFiltros');
+    b.textContent = n; b.classList.toggle('oculto', !n);
+    $('#btnFiltrar').setAttribute('aria-label', n ? 'Filtrar, ' + n + (n === 1 ? ' filtro puesto' : ' filtros puestos') : 'Filtrar');
+    // Lo que esta filtrado (aparte de la talla, que se ve arriba), con su X para quitarlo
+    var act = [];
+    if (F.para) act.push(['para', F.para]);
+    if (F.tipo) act.push(['tipo', F.tipo]);
+    $('#activos').innerHTML = act.map(function (a) {
+      return '<button type="button" class="pill" data-act="quitarFiltro" data-k="' + a[0] + '" aria-label="Quitar ' + esc(a[1]) + '">' + esc(a[1]) + ico('equis') + '</button>';
+    }).join('');
+    $('#activos').classList.toggle('oculto', !act.length);
+    if (modalTipo === 'filtros') {
+      var mc = $('#modalCuerpo'), st = mc.scrollTop;
+      mc.innerHTML = htmlFiltros();
+      mc.scrollTop = st;
+    }
+  }
+  function htmlFiltros() {
+    function opcion(act, v, txt, sel) {
+      return '<button type="button" class="chip' + (sel ? ' sel' : '') + '" data-act="' + act + '" data-v="' + esc(v) + '" aria-pressed="' + sel + '">' + txt + '</button>';
+    }
+    var h = botonCerrar() + '<h2>Filtrar</h2>';
+    var porPara = conteo('g', 'para'), paras = orden(Object.keys(porPara), GENEROS);
+    if (paras.length > 1 || F.para) {
+      h += '<div class="grupo"><h3>¿Para quién?</h3><div class="opciones">' + opcion('para', '', 'Todo', !F.para) +
+        paras.map(function (g) { return opcion('para', g, esc(g), F.para === g, porPara[g]); }).join('') + '</div></div>';
+    }
+    var porTalla = conteo('ta', 'talla'), tallas = ordenTallas(Object.keys(porTalla));
+    if (tallas.length > 1 || F.talla) {
+      var grupos = [], porGrupo = {};
+      tallas.forEach(function (t) { var g = grupoTalla(t); if (!porGrupo[g]) { porGrupo[g] = []; grupos.push(g); } porGrupo[g].push(t); });
+      h += '<div class="grupo"><h3>Talla</h3><div class="opciones" style="margin-bottom:4px">' + opcion('talla', F.talla, 'Todas las tallas', !F.talla) + '</div>' + grupos.map(function (g) {
+        return (grupos.length > 1 ? '<span class="sub">' + g + '</span>' : '') + '<div class="opciones tallas">' +
+          porGrupo[g].map(function (t) { return opcion('talla', t, esc(t), F.talla === t, porTalla[t]); }).join('') + '</div>';
+      }).join('') + '</div>';
+    }
+    var porTipo = conteo('t', 'tipo'), tipos = Object.keys(porTipo).sort(function (a, b) { return a.localeCompare(b, 'es'); });
+    if (tipos.length > 1 || F.tipo) {
+      h += '<div class="grupo"><h3>¿Qué buscas?</h3><div class="opciones">' + opcion('tipo', '', 'Todo', !F.tipo) +
+        tipos.map(function (t) { return opcion('tipo', t, esc(t), F.tipo === t, porTipo[t]); }).join('') + '</div></div>';
+    }
+    if (D.precios) {
+      h += '<div class="grupo"><h3>Ordenar</h3><div class="orden3" role="group" aria-label="Ordenar">' +
+        [['nuevo', 'Lo más nuevo'], ['barato', 'Menor precio'], ['caro', 'Mayor precio']].map(function (o) {
+          return '<button type="button" class="' + (F.orden === o[0] ? 'sel' : '') + '" data-act="orden" data-v="' + o[0] + '" aria-pressed="' + (F.orden === o[0]) + '">' + o[1] + '</button>';
+        }).join('') + '</div></div>';
+    }
+    var r = filtradas().length;
+    return h + '<div class="pie-filtros"><button type="button" class="btn gris" data-act="limpiar"' + (hayFiltro() || F.orden !== 'nuevo' ? '' : ' disabled') + '>Limpiar</button>' +
+      '<button type="button" class="btn" data-act="cerrar">' + (r ? 'Ver ' + r + (r === 1 ? ' prenda' : ' prendas') : 'No hay prendas así') + '</button></div>';
   }
   function hayFiltro() { return !!(F.q || F.para || F.talla || F.tipo); }
   function filtradas() {
@@ -570,9 +631,10 @@
     var r = filtradas(), cont = $('#rejilla');
     $('#limpiar').classList.toggle('oculto', !hayFiltro());
     var total = D.prendas.length;
-    $('#conteo').textContent = hayFiltro()
+    $('#conteo').textContent = (hayFiltro()
       ? r.length + (r.length === 1 ? ' prenda' : ' prendas') + ' de ' + total
-      : total + (total === 1 ? ' prenda disponible' : ' prendas disponibles');
+      : total + (total === 1 ? ' prenda disponible' : ' prendas disponibles')) +
+      (F.orden === 'barato' ? ', menor precio primero' : F.orden === 'caro' ? ', mayor precio primero' : '');
     if (!r.length) {
       cont.className = 'rejilla';
       cont.innerHTML = total
@@ -598,6 +660,7 @@
     var c = $('#modal');
     c.classList.remove('sale');
     $('#modalCuerpo').innerHTML = html;
+    $('#modalCuerpo').classList.toggle('con-pie', tipo === 'filtros');
     c.classList.remove('oculto');
     $('#modalCuerpo').scrollTop = 0;
   }
@@ -716,8 +779,13 @@
     reintentar: function () { cargar(true); },
     talla: function (d) { F.talla = F.talla === d.v ? '' : d.v; filtrar(); },
     para: function (d) { F.para = F.para === d.v ? '' : d.v; filtrar(); },
+    tipo: function (d) { F.tipo = F.tipo === d.v ? '' : d.v; filtrar(); },
+    orden: function (d) { F.orden = d.v; pintarFiltros(); pintarRejilla(true); },
+    filtros: function () { abrirModal('filtros', htmlFiltros()); },
+    quitarFiltro: function (d) { if (d.k === 'para') F.para = ''; else if (d.k === 'tipo') F.tipo = ''; filtrar(); },
     limpiar: function () {
       F.q = F.para = F.talla = F.tipo = '';
+      if (modalTipo === 'filtros') F.orden = 'nuevo';
       $('#q').value = '';
       filtrar();
     },
@@ -748,10 +816,11 @@
       if (a) a.href = enlaceWa(textoPedido());
     }
   });
-  document.addEventListener('change', function (e) {
-    if (e.target.id === 'selTipo') { F.tipo = e.target.value; filtrar(); }
-    else if (e.target.id === 'selOrden') { F.orden = e.target.value; pintarRejilla(true); }
-  });
+  // La barra de buscar y filtrar se queda arriba al bajar; con sombra cuando ya esta pegada.
+  window.addEventListener('scroll', function () {
+    var b = $('#barra');
+    if (b) b.classList.toggle('pegada', b.getBoundingClientRect().top <= 0 && window.scrollY > 40);
+  }, { passive: true });
 
   // ---------- Se mantiene al dia: si se vende algo, desaparece ----------
   function revisarCambios() { if (!document.hidden && D.cargado) cargar(false); }
